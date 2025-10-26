@@ -1,0 +1,64 @@
+/* ===== Variables y resets básicos ===== */
+:root{
+  --bg: #f6f8fa;
+  --text: #111827;
+  --muted: #6b7280;
+  --primary: #2563eb;   /* azul */
+  --primary-strong: #1d4ed8;
+  --ring: rgba(37, 99, 235, .15);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height:100%; }
+body{
+  margin:24px;
+  background:var(--bg);
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* ===== Controles ===== */
+input[type="text"], button{
+  font: inherit;
+}
+
+/* Inputs */
+input[type="text"]{
+  display:block;
+  width:min(520px, 100%);
+  padding:12px 14px;
+  margin:0 0 12px 0;
+  background:#fff;
+  border:1px solid #d1d5db;
+  border-radius:12px;
+  outline:0;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input[type="text"]::placeholder{
+  color: var(--muted);
+}
+
+input[type="text"]:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+/* Botón */
+#btnToClick{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius:12px;
+  border:1px solid var(--primary-strong);
+  background: var(--primary);
+  color:#fff;
+  cursor:pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: background .15s ease, transform .05s ease, box-shadow .2s ease;
+}
+
+#btnToClick:hover{ background: var(--primary-strong); }
+#btnToClick:active{ transform: translateY(1px); }
+#btnToClick:disabled{ opacity:.6; cursor:not-allowed; }
